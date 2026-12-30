@@ -56,10 +56,20 @@ export type Origin =
   | { kind: "helper"; var: VarId }
   | { kind: "clue"; clue: number };
 
+/** A helper variable: the place in category `target` of the one whose `source` is `value`. */
+export interface HelperVariable {
+  var: VarId;
+  source: string;
+  value: string;
+  target: string;
+}
+
 export interface CompiledGrid {
   puzzle: Puzzle;
   /** One for each constraint of the puzzle. */
   origins: Origin[];
+  /** The variables that stand for no mineral. Only those that some clue mentions are made. */
+  helpers: HelperVariable[];
   /** The labels of each category, in position order. */
   labels: Record<string, string[]>;
   /** The variable for a mineral's place in a category. */
@@ -209,6 +219,12 @@ export function compileGrid({ minerals, categories, clues }: Grid): CompiledGrid
   return {
     puzzle: { variables, constraints },
     origins,
+    helpers: [...helpers].map(([key, h]) => ({
+      var: helperVar.get(key)!,
+      source: categories[h.source].name,
+      value: labels[h.source][h.value],
+      target: categories[h.target].name,
+    })),
     labels: Object.fromEntries(categories.map((c, k) => [c.name, labels[k]])),
     variable: (mineralId, category) => cell[categoryAt(category)][mineralAt(mineralId)],
     read: (values) =>
