@@ -1,11 +1,33 @@
+import { useEffect, useState } from "react";
 import { MINERALS } from "../../core/src/minerals";
+import { Lab } from "./Lab";
 
-/** A placeholder page: the sample set the puzzles will be about. The puzzle itself is not built yet. */
+/** Picks the page from the part of the address after "#", so that each page can be linked to. */
 export function App() {
+  const [page, setPage] = useState(window.location.hash);
+  useEffect(() => {
+    const update = () => setPage(window.location.hash);
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  const link = (hash: string, name: string) => <a href={hash} aria-current={page === hash ? "page" : undefined}>{name}</a>;
   return (
     <main>
+      <nav aria-label="Pages">
+        {link("#minerals", "Sample set")}
+        {link("#lab", "Mineral lab")}
+      </nav>
+      {page === "#lab" ? <Lab /> : <SampleSet />}
+    </main>
+  );
+}
+
+/** The sample set the puzzles are about. */
+function SampleSet() {
+  return (
+    <>
       <h1>Mineral Logic</h1>
-      <p>The puzzle engine is not built yet. This is the sample set it will draw on.</p>
+      <p>The twenty minerals that the puzzles draw on. The logic-grid puzzle is not built yet.</p>
       <table>
         <caption>Twenty everyday minerals, softest first. Approximate classroom values.</caption>
         <thead>
@@ -33,6 +55,6 @@ export function App() {
           ))}
         </tbody>
       </table>
-    </main>
+    </>
   );
 }
