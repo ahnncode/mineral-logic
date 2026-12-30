@@ -35,3 +35,98 @@ td {
   padding: 0.35rem 0.6rem;
   border-bottom: 1px solid rgb(128 128 128 / 35%);
 }
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+a {
+  color: inherit;
+}
+
+a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 2rem;
+  padding: 0.15rem 0.7rem;
+  background: rgb(128 128 128 / 14%);
+  border: 1px solid rgb(128 128 128 / 70%);
+  border-radius: 0.3rem;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  background: rgb(128 128 128 / 28%);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+option {
+  color: #23291f;
+  background: #f7f4ec;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bench {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 2.5rem;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.count,
+.note {
+  opacity: 0.8;
+}
+
+.out th,
+.out td {
+  opacity: 0.55;
+}
+
+.verdict {
+  padding: 0.1rem 1rem;
+  border-left: 4px solid #b4632d;
+}
+
+.verdict.right {
+  border-color: #4c8a4a;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+details {
+  margin-top: 2rem;
+}
+
+summary {
+  cursor: pointer;
+}
