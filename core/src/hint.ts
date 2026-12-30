@@ -45,6 +45,13 @@ export interface HintMaker {
 
 export const squareKey = (s: Square): string => JSON.stringify("mineral" in s.who ? [s.who.mineral, s.category, s.value] : [s.who.category, s.who.value, s.category, s.value]);
 
+/** Can only one of these two squares be "yes"? They share a row or a column of the same block. */
+export function clash(a: Square, b: Square): boolean {
+  const [block, row] = "mineral" in a.who ? ["", a.who.mineral] : [a.who.category, a.who.value];
+  const [otherBlock, otherRow] = "mineral" in b.who ? ["", b.who.mineral] : [b.who.category, b.who.value];
+  return a.category === b.category && block === otherBlock && (row === otherRow) !== (a.value === b.value);
+}
+
 /** `answer` gives the value of each mineral in each category, as `generatePuzzle` does. */
 export function hintsFor(grid: Grid, answer: Record<string, Record<string, string>>): HintMaker {
   const compiled = compileGrid(grid);
@@ -76,14 +83,7 @@ export function hintsFor(grid: Grid, answer: Record<string, Record<string, strin
     const mineral = "mineral" in who ? who.mineral : minerals.find((m) => answer[m][who.category] === who.value)!;
     return answer[mineral][category] === value;
   };
-  /** Same row or same column of the same block, but not the same square. */
-  const clash = (a: Square, b: Square): boolean => {
-    const block = (s: Square) => ("mineral" in s.who ? "" : s.who.category);
-    const row = (s: Square) => ("mineral" in s.who ? s.who.mineral : s.who.value);
-    return a.category === b.category && block(a) === block(b) && (row(a) === row(b)) !== (a.value === b.value);
-  };
-
-  function hint(marks: Marks, nodeLimit = 1000): Hint {
+  function hint(marks: Marks, nodeLimit = 300): Hint {
     const wrong = { no: marks.no.filter(isTrue), yes: marks.yes.filter((s) => !isTrue(s)) };
     if (wrong.no.length + wrong.yes.length > 0) return { kind: "mistake", ...wrong };
 
