@@ -35,3 +35,17 @@ td {
   padding: 0.35rem 0.6rem;
   border-bottom: 1px solid rgb(128 128 128 / 35%);
 }
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+a {
+  color: inherit;
+}
+
+a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: none;
+}

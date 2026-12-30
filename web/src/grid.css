@@ -1,0 +1,164 @@
+/* The page is wider than the others, so that the largest grid fits beside its clues. */
+main:has(.logic-grid) {
+  max-width: 80rem;
+}
+
+.logic-grid .setup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.logic-grid button,
+.logic-grid select,
+.logic-grid input {
+  font: inherit;
+  color: inherit;
+  min-height: 2rem;
+  padding: 0.15rem 0.7rem;
+  background: rgb(128 128 128 / 14%);
+  border: 1px solid rgb(128 128 128 / 70%);
+  border-radius: 0.3rem;
+}
+
+.logic-grid option {
+  color: #23291f;
+  background: #f7f4ec;
+}
+
+.logic-grid input {
+  width: 6.5rem;
+}
+
+.logic-grid button:not(:disabled) {
+  cursor: pointer;
+}
+
+.logic-grid .setup button:disabled {
+  opacity: 0.5;
+}
+
+.logic-grid .game {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2.5rem;
+}
+
+.logic-grid .game > section {
+  flex: 1 1 19rem;
+  min-width: 0;
+}
+
+.logic-grid .game > section + section {
+  flex: 0 1 auto;
+}
+
+.logic-grid .hint {
+  max-width: 45rem;
+}
+
+.logic-grid .clues li {
+  padding: 0.15rem 0.4rem;
+  border-left: 3px solid transparent;
+}
+
+.logic-grid .clues li.used {
+  border-color: #b4632d;
+  background: rgb(180 99 45 / 14%);
+}
+
+.logic-grid .aside {
+  opacity: 0.8;
+}
+
+.logic-grid .wide {
+  overflow-x: auto;
+}
+
+.logic-grid table {
+  width: auto;
+}
+
+.logic-grid th,
+.logic-grid td {
+  padding: 0;
+  border: 0;
+  font-weight: 400;
+}
+
+.logic-grid th[scope="row"] {
+  padding: 0 0.5rem;
+}
+
+.logic-grid th[scope="colgroup"] {
+  padding: 0 0.4rem;
+  font-weight: 600;
+}
+
+.logic-grid th.value {
+  height: 3.4rem;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+.logic-grid th.value span,
+.logic-grid th.block span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.logic-grid th.value span {
+  padding-top: 0.3rem;
+}
+
+.logic-grid th.block {
+  font-weight: 600;
+  text-align: center;
+}
+
+.logic-grid th.first,
+.logic-grid td.first {
+  border-left: 3px solid rgb(128 128 128 / 80%);
+}
+
+.logic-grid tbody tr:first-child > * {
+  border-top: 3px solid rgb(128 128 128 / 80%);
+}
+
+.logic-grid td button {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 0;
+  border-color: rgb(128 128 128 / 45%);
+  background: none;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.logic-grid td button.yes {
+  background: rgb(76 138 74 / 35%);
+}
+
+.logic-grid td button.implied {
+  opacity: 0.55;
+}
+
+.logic-grid td button.pointed {
+  outline: 3px solid #b4632d;
+  outline-offset: -3px;
+  opacity: 1;
+}
+
+.logic-grid button:focus-visible {
+  outline: 3px solid #3b7dd8;
+  outline-offset: 1px;
+  position: relative;
+}
+
+.logic-grid .hint li {
+  margin: 0.3rem 0;
+}
